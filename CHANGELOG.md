@@ -1,5 +1,9 @@
 # Unreleased
 
+## Fixed
+
+- Build for `wasm32` targets, where `Chainer` and the `Middleware` impl are `?Send`, as in `reqwest-middleware`.
+
 # v2.0.0
 
 ## Changed

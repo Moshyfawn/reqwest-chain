@@ -5,7 +5,8 @@ use reqwest_middleware::reqwest::{Request, Response};
 ///
 /// - which request outcomes should be retried
 /// - how the request should be updated to retry
-#[async_trait::async_trait]
+#[cfg_attr(not(target_arch = "wasm32"), async_trait::async_trait)]
+#[cfg_attr(target_arch = "wasm32", async_trait::async_trait(?Send))]
 pub trait Chainer {
     type State: Sync + Send + Default;
 

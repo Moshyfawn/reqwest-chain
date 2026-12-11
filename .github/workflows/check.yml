@@ -21,5 +21,8 @@ jobs:
         uses: dtolnay/rust-toolchain@master
         with:
           toolchain: stable
+          targets: wasm32-unknown-unknown
       - name: Run check script
         run: ./scripts/check
+      - name: Check wasm32 build
+        run: cargo check --target wasm32-unknown-unknown
